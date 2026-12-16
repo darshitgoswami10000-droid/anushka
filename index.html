@@ -233,6 +233,102 @@
             animation: flowerSway 4.5s ease-in-out infinite 1s;
         }
 
+        /* Closing card ambience, soft glow and two small keepsake photos */
+        .closing-card {
+            isolation: isolate;
+            box-shadow: 0 22px 48px -18px rgba(217, 118, 144, 0.24),
+                        0 4px 16px -4px rgba(183, 110, 84, 0.10),
+                        inset 0 0 0 1px rgba(217, 155, 130, 0.38),
+                        inset 0 -60px 90px -60px rgba(246, 205, 213, 0.65);
+        }
+
+        .closing-ambience {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            border-radius: inherit;
+            pointer-events: none;
+        }
+
+        .closing-ambience span {
+            position: absolute;
+            display: block;
+            will-change: transform, opacity;
+        }
+
+        .ca-heart {
+            color: rgba(201, 59, 99, 0.22);
+            font-size: var(--s, 14px);
+            line-height: 1;
+            animation: caFloat var(--dur, 12s) ease-in-out infinite;
+            animation-delay: var(--d, 0s);
+        }
+
+        .ca-petal {
+            width: var(--s, 9px);
+            height: calc(var(--s, 9px) * 1.55);
+            border-radius: 60% 60% 45% 45% / 70% 70% 30% 30%;
+            background: linear-gradient(180deg, rgba(246, 196, 210, 0.6), rgba(231, 160, 178, 0.28));
+            animation: caDrift var(--dur, 15s) ease-in-out infinite;
+            animation-delay: var(--d, 0s);
+        }
+
+        .ca-spark {
+            color: rgba(214, 148, 122, 0.6);
+            font-size: var(--s, 10px);
+            line-height: 1;
+            animation: caTwinkle var(--dur, 6.5s) ease-in-out infinite;
+            animation-delay: var(--d, 0s);
+        }
+
+        @keyframes caFloat {
+            0%   { transform: translate3d(0, 16px, 0) scale(0.85); opacity: 0; }
+            20%  { opacity: 1; }
+            78%  { opacity: 0.85; }
+            100% { transform: translate3d(var(--dx, 8px), -42px, 0) scale(1.06); opacity: 0; }
+        }
+
+        @keyframes caDrift {
+            0%   { transform: translate3d(0, -22px, 0) rotate(0deg); opacity: 0; }
+            22%  { opacity: 0.95; }
+            100% { transform: translate3d(var(--dx, -12px), 30px, 0) rotate(150deg); opacity: 0; }
+        }
+
+        @keyframes caTwinkle {
+            0%, 100% { opacity: 0.12; transform: scale(0.75); }
+            50%      { opacity: 0.9;  transform: scale(1.2); }
+        }
+
+        .closing-photos {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 0.35rem;
+        }
+
+        .closing-photos img {
+            width: 76px;
+            height: auto;
+            border-radius: 0.9rem;
+            border: 3px solid rgba(255, 255, 255, 0.95);
+            background: #fff;
+            box-shadow: 0 14px 26px -16px rgba(122, 68, 84, 0.6);
+            transform: rotate(-4deg);
+            transition: transform 0.4s ease;
+        }
+
+        .closing-photos img:last-child {
+            transform: rotate(4deg);
+            margin-bottom: 6px;
+        }
+
+        @media (min-width: 640px) {
+            .closing-photos img { width: 94px; }
+            .closing-photos { gap: 18px; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: .001ms !important;
@@ -241,14 +337,15 @@
             }
             .photo-pop-card { opacity: 1 !important; transform: none !important; }
             #butterfly-companion, #ambient-hearts-layer { display: none !important; }
+            .closing-ambience { display: none !important; }
         }
 
         /* Finale End-of-Page Hand-Drawn Heart Stage */
         #finale-heart-stage {
             position: relative;
             width: 300px;
-            height: 235px;
-            margin: 1.25rem auto 0;
+            height: 205px;
+            margin: 0.9rem auto 0;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -539,7 +636,20 @@
 
         <!-- MINIMAL FOOTER ("For Anushka") -->
         <footer class="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-20">
-            <div class="glass-card rounded-[2.5rem] p-8 sm:p-10 text-center relative overflow-hidden">
+            <div class="glass-card closing-card rounded-[2.5rem] p-8 sm:p-10 text-center relative overflow-hidden">
+                <div class="closing-ambience" aria-hidden="true">
+                    <span class="ca-heart" style="left:7%;top:14%;--s:13px;--dx:9px;--d:0s;--dur:12s">&#9829;</span>
+                    <span class="ca-heart" style="right:9%;top:22%;--s:16px;--dx:-11px;--d:1.6s;--dur:13.5s">&#9829;</span>
+                    <span class="ca-heart" style="left:11%;top:74%;--s:11px;--dx:7px;--d:3.2s;--dur:11s">&#9829;</span>
+                    <span class="ca-heart" style="right:7%;top:68%;--s:14px;--dx:-8px;--d:4.8s;--dur:14s">&#9829;</span>
+                    <span class="ca-petal" style="left:5%;top:38%;--s:9px;--dx:14px;--d:0.8s;--dur:15s"></span>
+                    <span class="ca-petal" style="right:6%;top:44%;--s:8px;--dx:-15px;--d:3.6s;--dur:16s"></span>
+                    <span class="ca-petal" style="left:20%;top:6%;--s:7px;--dx:10px;--d:6s;--dur:14s"></span>
+                    <span class="ca-spark" style="left:18%;top:28%;--s:11px;--d:0.4s;--dur:6s">&#10022;</span>
+                    <span class="ca-spark" style="right:16%;top:12%;--s:9px;--d:2.1s;--dur:7s">&#10022;</span>
+                    <span class="ca-spark" style="right:20%;top:58%;--s:12px;--d:3.4s;--dur:6.6s">&#10022;</span>
+                    <span class="ca-spark" style="left:9%;top:56%;--s:8px;--d:4.9s;--dur:7.4s">&#10022;</span>
+                </div>
                 <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-blush-200/40 blur-3xl pointer-events-none"></div>
                 <div class="absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-rosegold-200/40 blur-3xl pointer-events-none"></div>
 
@@ -667,6 +777,11 @@
                             </g>
                         </g>
                     </svg>
+                </div>
+
+                <div class="closing-photos" aria-hidden="true">
+                    <img src="photos/9.jpg" alt="" loading="lazy" decoding="async">
+                    <img src="photos/11.jpg" alt="" loading="lazy" decoding="async">
                 </div>
             </div>
         </footer>
