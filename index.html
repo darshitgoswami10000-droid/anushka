@@ -32,10 +32,11 @@
   body::before{
     content:"";position:fixed;inset:0;z-index:-2;
     background:
-      radial-gradient(60% 45% at 18% 8%, #ffe3dc 0%, rgba(255,227,220,0) 70%),
-      radial-gradient(55% 45% at 88% 22%, #ffe8ee 0%, rgba(255,232,238,0) 72%),
-      radial-gradient(70% 55% at 50% 100%, #fff0e6 0%, rgba(255,240,230,0) 75%),
-      linear-gradient(180deg,#fff7f3 0%,#fdeeeb 45%,#fbe6e6 100%);
+      radial-gradient(58% 42% at 16% 6%, #ffe6de 0%, rgba(255,230,222,0) 72%),
+      radial-gradient(52% 44% at 86% 20%, #ffe9f0 0%, rgba(255,233,240,0) 74%),
+      radial-gradient(66% 50% at 48% 58%, #fff2ec 0%, rgba(255,242,236,0) 78%),
+      radial-gradient(70% 55% at 50% 102%, #ffefe6 0%, rgba(255,239,230,0) 76%),
+      linear-gradient(180deg,#fff8f4 0%,#fdeeeb 42%,#fbe7e7 78%,#f9e4e6 100%);
   }
   /* ---------- hero ---------- */
   .hero{
@@ -48,6 +49,13 @@
     padding:12vh 6vw;
     overflow:hidden;
   }
+  .halo{
+    position:absolute;width:min(84vw,660px);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 50% 46%, rgba(255,255,255,.98), rgba(255,226,228,.6) 42%, rgba(255,226,228,0) 70%);
+    filter:blur(22px);opacity:.95;pointer-events:none;
+    animation:halo 9s ease-in-out infinite;
+  }
+  @keyframes halo{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.06);opacity:1}}
   .hero h1{
     margin:0;
     font-family:"Great Vibes",cursive;
@@ -57,7 +65,7 @@
     color:var(--ink);
     letter-spacing:.01em;
     text-align:center;
-    text-shadow:0 2px 0 #fffaf7, 0 14px 40px rgba(199,109,132,.28);
+    text-shadow:0 2px 0 #fffaf7, 0 10px 30px rgba(199,109,132,.22), 0 26px 70px rgba(199,109,132,.18);
     opacity:0;
     transform:translateY(14px) scale(.985);
     animation:nameIn 2.2s cubic-bezier(.22,.7,.25,1) .25s forwards;
@@ -94,30 +102,39 @@
     padding:8vh 0 4vh;
   }
   figure.shot{
-    margin:0 auto 13vh;
+    position:relative;
+    margin:0 auto 14vh;
     width:min(88vw,560px);
     max-width:calc(100vw - 32px);
+    --tilt:-0.6deg;
+  }
+  figure.shot:nth-child(even){margin-bottom:19vh;width:min(80vw,520px);--tilt:0.7deg}
+  figure.shot:nth-child(3n){--tilt:-0.3deg;margin-bottom:16vh}
+  figure.shot::before{
+    content:"";position:absolute;inset:4% -6% 0 -6%;
+    background:radial-gradient(58% 48% at 50% 46%, rgba(226,150,166,.4), rgba(226,150,166,0) 72%);
+    filter:blur(34px);z-index:0;pointer-events:none;
   }
   figure.shot:last-of-type{margin-bottom:10vh}
   .frame{
-    position:relative;
-    border-radius:22px;
+    position:relative;z-index:1;
+    border-radius:26px;
     overflow:hidden;
-    box-shadow:var(--shadow);
+    box-shadow:0 34px 80px -38px rgba(158,72,96,.55), 0 10px 28px -18px rgba(158,72,96,.35);
     background:linear-gradient(160deg,#f7e3e0,#f2d6d3);
-    transform:translateY(26px) scale(.975);
+    transform:translateY(28px) scale(.972) rotate(var(--tilt));
     opacity:0;
     transition:opacity 1.15s cubic-bezier(.2,.65,.25,1), transform 1.25s cubic-bezier(.2,.65,.25,1);
     will-change:opacity,transform;
   }
-  figure.shot.in .frame{opacity:1;transform:none}
+  figure.shot.in .frame{opacity:1;transform:rotate(var(--tilt))}
   .frame img{
     display:block;width:100%;height:auto;
     transform:translate3d(0,var(--py,0px),0) scale(1.04);
     transition:transform .15s linear;
   }
   .frame::after{
-    content:"";position:absolute;inset:0;border-radius:22px;
+    content:"";position:absolute;inset:0;border-radius:26px;
     box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);
     pointer-events:none;
   }
@@ -135,6 +152,28 @@
     0%{opacity:0;transform:translateY(0) scale(.7)}
     25%{opacity:.55}
     100%{opacity:0;transform:translateY(calc(-1 * var(--up))) translateX(var(--dx2)) scale(1)}
+  }
+
+  /* ---------- butterfly ---------- */
+  .bfly{position:absolute;pointer-events:none;width:var(--w,56px);filter:drop-shadow(0 8px 14px rgba(199,109,132,.22))}
+  .bfly svg{display:block;width:100%;height:auto;overflow:visible}
+  .bfly .wing{transform-origin:60px 50px;animation:flap .44s ease-in-out infinite alternate}
+  .bfly .wr{animation-direction:alternate-reverse}
+  @keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.52)}}
+  .bfly.hero-b{left:0;top:0;--w:68px;animation:fly1 36s linear 1.5s infinite}
+  @keyframes fly1{
+    0%{transform:translate3d(-16vw,74vh,0) rotate(-8deg)}
+    22%{transform:translate3d(15vw,66vh,0) rotate(5deg)}
+    46%{transform:translate3d(44vw,78vh,0) rotate(-4deg)}
+    70%{transform:translate3d(73vw,64vh,0) rotate(6deg)}
+    100%{transform:translate3d(114vw,72vh,0) rotate(-3deg)}
+  }
+  .bfly.mid{top:2380px;left:4vw;--w:44px;opacity:.8;animation:hover 20s ease-in-out infinite}
+  @keyframes hover{
+    0%,100%{transform:translate3d(0,0,0) rotate(-5deg)}
+    25%{transform:translate3d(24vw,-34px,0) rotate(5deg)}
+    50%{transform:translate3d(9vw,28px,0) rotate(-3deg)}
+    75%{transform:translate3d(31vw,-12px,0) rotate(6deg)}
   }
   /* ---------- close ---------- */
   .close{
@@ -162,15 +201,31 @@
   }
   /* ---------- desktop ---------- */
   @media (min-width:900px){
-    figure.shot{width:min(52vw,720px);margin-bottom:16vh}
-    .hero h1{font-size:clamp(6rem,12vw,13rem)}
+    figure.shot{width:min(52vw,720px);margin-bottom:17vh}
+    figure.shot:nth-child(even){width:min(45vw,620px);margin-bottom:21vh}
+    .halo{
+    position:absolute;width:min(84vw,660px);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 50% 46%, rgba(255,255,255,.98), rgba(255,226,228,.6) 42%, rgba(255,226,228,0) 70%);
+    filter:blur(22px);opacity:.95;pointer-events:none;
+    animation:halo 9s ease-in-out infinite;
+  }
+  @keyframes halo{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.06);opacity:1}}
+  .hero h1{font-size:clamp(6rem,12vw,13rem)}
     .close{min-height:70vh}
   }
   @media (prefers-reduced-motion:reduce){
-    .hero h1{animation:none;opacity:1;transform:none}
+    .halo{
+    position:absolute;width:min(84vw,660px);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 50% 46%, rgba(255,255,255,.98), rgba(255,226,228,.6) 42%, rgba(255,226,228,0) 70%);
+    filter:blur(22px);opacity:.95;pointer-events:none;
+    animation:halo 9s ease-in-out infinite;
+  }
+  @keyframes halo{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.06);opacity:1}}
+  .hero h1{animation:none;opacity:1;transform:none}
     .cue{animation:none;opacity:.9}
     .cue svg{animation:none}
-    .hearts{display:none}
+    .hearts,.bfly{display:none}
+    .halo{animation:none}
     .frame{opacity:1;transform:none;transition:none}
     .frame img{transform:none;transition:none}
     .puff{display:none}
@@ -180,13 +235,37 @@
 <body>
 <header class="hero">
   <div class="hearts" id="hearts" aria-hidden="true"></div>
+  <div class="halo" aria-hidden="true"></div>
+  <div class="bfly hero-b" aria-hidden="true">
+    <svg viewBox="0 0 120 100" aria-hidden="true">
+      <path class="wing wl" d="M58 50 C44 22 16 10 9 30 C3 48 30 62 58 50 Z" fill="#e08fa6"/>
+      <path class="wing wl" d="M58 51 C42 64 20 84 13 71 C7 60 32 50 58 51 Z" fill="#f2b7c7" opacity=".95"/>
+      <path class="wing wr" d="M62 50 C76 22 104 10 111 30 C117 48 90 62 62 50 Z" fill="#e08fa6"/>
+      <path class="wing wr" d="M62 51 C78 64 100 84 107 71 C113 60 88 50 62 51 Z" fill="#f2b7c7" opacity=".95"/>
+      <ellipse cx="60" cy="52" rx="2.4" ry="15" fill="#b8566f" opacity=".85"/>
+      <path d="M58 38 C54 30 50 26 46 22" stroke="#b8566f" stroke-width="1.1" fill="none" opacity=".7"/>
+      <path d="M62 38 C66 30 70 26 74 22" stroke="#b8566f" stroke-width="1.1" fill="none" opacity=".7"/>
+    </svg>
+  </div>
   <h1>Anushka</h1>
   <div class="cue" aria-hidden="true">
     <svg viewBox="0 0 24 22"><path d="M12 21s-9-5.7-9-12A5.2 5.2 0 0 1 12 5.6 5.2 5.2 0 0 1 21 9c0 6.3-9 12-9 12z"/></svg>
   </div>
 </header>
 
-<main class="gallery" id="gallery"></main>
+<main class="gallery" id="gallery">
+  <div class="bfly mid" aria-hidden="true">
+    <svg viewBox="0 0 120 100" aria-hidden="true">
+      <path class="wing wl" d="M58 50 C44 22 16 10 9 30 C3 48 30 62 58 50 Z" fill="#e08fa6"/>
+      <path class="wing wl" d="M58 51 C42 64 20 84 13 71 C7 60 32 50 58 51 Z" fill="#f2b7c7" opacity=".95"/>
+      <path class="wing wr" d="M62 50 C76 22 104 10 111 30 C117 48 90 62 62 50 Z" fill="#e08fa6"/>
+      <path class="wing wr" d="M62 51 C78 64 100 84 107 71 C113 60 88 50 62 51 Z" fill="#f2b7c7" opacity=".95"/>
+      <ellipse cx="60" cy="52" rx="2.4" ry="15" fill="#b8566f" opacity=".85"/>
+      <path d="M58 38 C54 30 50 26 46 22" stroke="#b8566f" stroke-width="1.1" fill="none" opacity=".7"/>
+      <path d="M62 38 C66 30 70 26 74 22" stroke="#b8566f" stroke-width="1.1" fill="none" opacity=".7"/>
+    </svg>
+  </div>
+</main>
 
 <footer class="close">
   <span class="dot" aria-hidden="true"></span>
