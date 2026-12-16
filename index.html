@@ -1,423 +1,775 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Anushka</title>
-<meta property="og:title" content="Anushka">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath fill='%23c76d84' d='M12 21s-9-5.7-9-12A5.2 5.2 0 0 1 12 5.6 5.2 5.2 0 0 1 21 9c0 6.3-9 12-9 12z'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#fff4f1">
-<meta name="description" content="Anushka">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink:#8f3d52;
-    --rose:#c76d84;
-    --paper:#fff6f2;
-    --paper2:#fde9e8;
-    --shadow:0 22px 55px -22px rgba(150,70,90,.45), 0 6px 18px -10px rgba(150,70,90,.25);
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    background:var(--paper);
-    color:var(--ink);
-    font-family:"Cormorant Garamond",Georgia,serif;
-    overflow-x:hidden;
-  }
-  body::before{
-    content:"";position:fixed;inset:0;z-index:-2;
-    background:
-      radial-gradient(58% 42% at 16% 6%, #ffe6de 0%, rgba(255,230,222,0) 72%),
-      radial-gradient(52% 44% at 86% 20%, #ffe9f0 0%, rgba(255,233,240,0) 74%),
-      radial-gradient(66% 50% at 48% 58%, #fff2ec 0%, rgba(255,242,236,0) 78%),
-      radial-gradient(70% 55% at 50% 102%, #ffefe6 0%, rgba(255,239,230,0) 76%),
-      linear-gradient(180deg,#fff8f4 0%,#fdeeeb 42%,#fbe7e7 78%,#f9e4e6 100%);
-  }
-  /* ---------- hero ---------- */
-  .hero{
-    position:relative;
-    min-height:100svh;
-    min-height:100vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:12vh 6vw;
-    overflow:hidden;
-  }
-  .halo{
-    position:absolute;width:min(84vw,660px);aspect-ratio:1;border-radius:50%;
-    background:radial-gradient(circle at 50% 46%, rgba(255,255,255,.98), rgba(255,226,228,.6) 42%, rgba(255,226,228,0) 70%);
-    filter:blur(22px);opacity:.95;pointer-events:none;
-    animation:halo 9s ease-in-out infinite;
-  }
-  @keyframes halo{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.06);opacity:1}}
-  .hero h1{
-    margin:0;
-    font-family:"Great Vibes",cursive;
-    font-weight:400;
-    font-size:clamp(4.6rem,26vw,11rem);
-    line-height:1.05;
-    color:var(--ink);
-    letter-spacing:.01em;
-    text-align:center;
-    text-shadow:0 2px 0 #fffaf7, 0 10px 30px rgba(199,109,132,.22), 0 26px 70px rgba(199,109,132,.18);
-    opacity:0;
-    transform:translateY(14px) scale(.985);
-    animation:nameIn 2.2s cubic-bezier(.22,.7,.25,1) .25s forwards;
-  }
-  @keyframes nameIn{to{opacity:1;transform:none}}
-  .cue{
-    position:absolute;left:50%;bottom:max(6vh,34px);transform:translateX(-50%);
-    width:26px;height:26px;opacity:0;animation:cueIn 1.4s ease 2.4s forwards;
-  }
-  .cue svg{width:100%;height:100%;display:block;fill:var(--rose);opacity:.75;animation:bob 2.6s ease-in-out infinite}
-  @keyframes cueIn{to{opacity:.9}}
-  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
-  /* floating hearts in hero */
-  .hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-  .hearts i{
-    position:absolute;bottom:-8vh;display:block;
-    width:var(--s);height:var(--s);
-    background:var(--c);
-    -webkit-mask:var(--heart) center/contain no-repeat;
-    mask:var(--heart) center/contain no-repeat;
-    opacity:0;
-    animation:float var(--d) linear var(--delay) infinite;
-  }
-  :root{--heart:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'><path d='M12 21s-9-5.7-9-12A5.2 5.2 0 0 1 12 5.6 5.2 5.2 0 0 1 21 9c0 6.3-9 12-9 12z'/></svg>")}
-  @keyframes float{
-    0%{opacity:0;transform:translate3d(0,0,0) rotate(0deg) scale(.85)}
-    12%{opacity:var(--o)}
-    85%{opacity:var(--o)}
-    100%{opacity:0;transform:translate3d(var(--dx),-115vh,0) rotate(var(--r)) scale(1.05)}
-  }
-  /* ---------- photos ---------- */
-  .gallery{
-    position:relative;
-    padding:8vh 0 4vh;
-  }
-  figure.shot{
-    position:relative;
-    margin:0 auto 14vh;
-    width:min(88vw,560px);
-    max-width:calc(100vw - 32px);
-    --tilt:-0.6deg;
-  }
-  figure.shot:nth-child(even){margin-bottom:19vh;width:min(80vw,520px);--tilt:0.7deg}
-  figure.shot:nth-child(3n){--tilt:-0.3deg;margin-bottom:16vh}
-  figure.shot::before{
-    content:"";position:absolute;inset:4% -6% 0 -6%;
-    background:radial-gradient(58% 48% at 50% 46%, rgba(226,150,166,.4), rgba(226,150,166,0) 72%);
-    filter:blur(34px);z-index:0;pointer-events:none;
-  }
-  figure.shot:last-of-type{margin-bottom:10vh}
-  .card{position:relative;z-index:1}
-  .frame{
-    position:relative;
-    border-radius:10px;
-    overflow:hidden;
-    background:linear-gradient(160deg,#f7e3e0,#f2d6d3);
-    transform:translateY(28px) scale(.972) rotate(var(--tilt));
-    opacity:0;
-    transition:opacity 1.15s cubic-bezier(.2,.65,.25,1), transform 1.25s cubic-bezier(.2,.65,.25,1);
-    will-change:opacity,transform;
-  }
-  figure.shot.in .frame{opacity:1;transform:rotate(var(--tilt))}
-  .frame img{
-    display:block;width:100%;height:auto;
-    transform:translate3d(0,var(--py,0px),0) scale(1.04);
-    transition:transform .15s linear;
-  }
-  .frame::after{
-    content:"";position:absolute;inset:0;border-radius:inherit;
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);
-    pointer-events:none;
-  }
-  /* tiny hearts drifting up beside a photo as it appears */
-  .puff{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;overflow:visible}
-  .puff i{
-    position:absolute;display:block;width:var(--s);height:var(--s);
-    background:var(--c);
-    -webkit-mask:var(--heart) center/contain no-repeat;
-    mask:var(--heart) center/contain no-repeat;
-    opacity:0;
-    animation:drift var(--d) ease-out var(--delay) forwards;
-  }
-  @keyframes drift{
-    0%{opacity:0;transform:translateY(0) scale(.7)}
-    25%{opacity:.55}
-    100%{opacity:0;transform:translateY(calc(-1 * var(--up))) translateX(var(--dx2)) scale(1)}
-  }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anushka</title>
+    <meta name="description" content="A little corner of the internet for Anushka.">
+    <meta name="theme-color" content="#FFF9FA">
+    <meta property="og:title" content="Anushka">
+    <meta property="og:description" content="A little corner of the internet for Anushka.">
+    <meta property="og:image" content="photos/10.jpg">
+    <meta property="og:type" content="website">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond, Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-
-  /* ---------- framing ---------- */
-  .card{
-    padding:11px 11px 13px;
-    background:#fffaf7;
-    border-radius:14px;
-    box-shadow:0 30px 66px -34px rgba(158,72,96,.5), 0 8px 22px -16px rgba(158,72,96,.3);
-  }
-  .v-mat .card{padding:16px;background:#fffdfb;border-radius:22px;box-shadow:0 34px 70px -36px rgba(158,72,96,.5)}
-  .v-mat .frame{border-radius:6px}
-  .v-outline .card{padding:0;background:transparent;box-shadow:none}
-  .v-outline .frame{border-radius:18px;box-shadow:0 26px 60px -34px rgba(158,72,96,.45)}
-  .v-outline .frame::before{content:"";position:absolute;inset:0;border-radius:inherit;outline:1.5px solid rgba(199,109,132,.34);outline-offset:9px;z-index:3;pointer-events:none}
-  .v-arch .card{padding:0;background:transparent;box-shadow:none}
-  .v-arch .frame{
-    border-radius:46% 46% 16px 16px / 17% 17% 16px 16px;
-    box-shadow:0 30px 64px -32px rgba(158,72,96,.5), 0 8px 20px -14px rgba(158,72,96,.28);
-  }
-  .v-arch .frame::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 6px rgba(255,252,250,.85);z-index:3;pointer-events:none}
-  /* ---------- butterfly ---------- */
-  .bfly{position:absolute;pointer-events:none;width:var(--w,56px);filter:drop-shadow(0 8px 14px rgba(199,109,132,.22))}
-  .bfly svg{display:block;width:100%;height:auto;overflow:visible}
-  .bfly .wing{transform-origin:60px 50px;animation:flap .44s ease-in-out infinite alternate}
-  .bfly .wr{animation-direction:alternate-reverse}
-  @keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.52)}}
-  .bfly.hero-b{left:0;top:0;--w:68px;animation:fly1 36s linear 1.5s infinite}
-  @keyframes fly1{
-    0%{transform:translate3d(-16vw,74vh,0) rotate(-8deg)}
-    22%{transform:translate3d(15vw,66vh,0) rotate(5deg)}
-    46%{transform:translate3d(44vw,78vh,0) rotate(-4deg)}
-    70%{transform:translate3d(73vw,64vh,0) rotate(6deg)}
-    100%{transform:translate3d(114vw,72vh,0) rotate(-3deg)}
-  }
-  .bfly.mid{top:2380px;left:4vw;--w:44px;opacity:.8;animation:hover 20s ease-in-out infinite}
-  @keyframes hover{
-    0%,100%{transform:translate3d(0,0,0) rotate(-5deg)}
-    25%{transform:translate3d(24vw,-34px,0) rotate(5deg)}
-    50%{transform:translate3d(9vw,28px,0) rotate(-3deg)}
-    75%{transform:translate3d(31vw,-12px,0) rotate(6deg)}
-  }
-  /* ---------- close ---------- */
-  .close{
-    min-height:64svh;
-    display:flex;flex-direction:column;
-    align-items:center;justify-content:center;
-    gap:18px;
-    padding:6vh 8vw max(12vh,60px);
-    text-align:center;
-  }
-  .close .line{
-    font-family:"Cormorant Garamond",Georgia,serif;
-    font-weight:300;
-    font-size:clamp(.82rem,3.4vw,1rem);
-    letter-spacing:.42em;
-    text-transform:uppercase;
-    color:#a5717d;
-    margin:0;
-    padding-left:.42em;
-  }
-  .close .dot{
-    width:9px;height:9px;background:var(--rose);opacity:.55;
-    -webkit-mask:var(--heart) center/contain no-repeat;
-    mask:var(--heart) center/contain no-repeat;
-  }
-  /* ---------- desktop ---------- */
-  @media (min-width:900px){
-    figure.shot{width:min(52vw,720px);margin-bottom:17vh}
-    figure.shot:nth-child(even){width:min(45vw,620px);margin-bottom:21vh}
-    .halo{
-    position:absolute;width:min(84vw,660px);aspect-ratio:1;border-radius:50%;
-    background:radial-gradient(circle at 50% 46%, rgba(255,255,255,.98), rgba(255,226,228,.6) 42%, rgba(255,226,228,0) 70%);
-    filter:blur(22px);opacity:.95;pointer-events:none;
-    animation:halo 9s ease-in-out infinite;
-  }
-  @keyframes halo{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.06);opacity:1}}
-  .hero h1{font-size:clamp(6rem,12vw,13rem)}
-    .close{min-height:70vh}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .halo{
-    position:absolute;width:min(84vw,660px);aspect-ratio:1;border-radius:50%;
-    background:radial-gradient(circle at 50% 46%, rgba(255,255,255,.98), rgba(255,226,228,.6) 42%, rgba(255,226,228,0) 70%);
-    filter:blur(22px);opacity:.95;pointer-events:none;
-    animation:halo 9s ease-in-out infinite;
-  }
-  @keyframes halo{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.06);opacity:1}}
-  .hero h1{animation:none;opacity:1;transform:none}
-    .cue{animation:none;opacity:.9}
-    .cue svg{animation:none}
-    .hearts,.bfly{display:none}
-    .halo{animation:none}
-    .frame{opacity:1;transform:none;transition:none}
-    .frame img{transform:none;transition:none}
-    .puff{display:none}
-  }
-</style>
-</head>
-<body>
-<header class="hero">
-  <div class="hearts" id="hearts" aria-hidden="true"></div>
-  <div class="halo" aria-hidden="true"></div>
-  <div class="bfly hero-b" aria-hidden="true">
-    <svg viewBox="0 0 120 100" aria-hidden="true">
-      <path class="wing wl" d="M58 50 C44 22 16 10 9 30 C3 48 30 62 58 50 Z" fill="#e08fa6"/>
-      <path class="wing wl" d="M58 51 C42 64 20 84 13 71 C7 60 32 50 58 51 Z" fill="#f2b7c7" opacity=".95"/>
-      <path class="wing wr" d="M62 50 C76 22 104 10 111 30 C117 48 90 62 62 50 Z" fill="#e08fa6"/>
-      <path class="wing wr" d="M62 51 C78 64 100 84 107 71 C113 60 88 50 62 51 Z" fill="#f2b7c7" opacity=".95"/>
-      <ellipse cx="60" cy="52" rx="2.4" ry="15" fill="#b8566f" opacity=".85"/>
-      <path d="M58 38 C54 30 50 26 46 22" stroke="#b8566f" stroke-width="1.1" fill="none" opacity=".7"/>
-      <path d="M62 38 C66 30 70 26 74 22" stroke="#b8566f" stroke-width="1.1" fill="none" opacity=".7"/>
-    </svg>
-  </div>
-  <h1>Anushka</h1>
-  <div class="cue" aria-hidden="true">
-    <svg viewBox="0 0 24 22"><path d="M12 21s-9-5.7-9-12A5.2 5.2 0 0 1 12 5.6 5.2 5.2 0 0 1 21 9c0 6.3-9 12-9 12z"/></svg>
-  </div>
-</header>
-
-<main class="gallery" id="gallery">
-  <div class="bfly mid" aria-hidden="true">
-    <svg viewBox="0 0 120 100" aria-hidden="true">
-      <path class="wing wl" d="M58 50 C44 22 16 10 9 30 C3 48 30 62 58 50 Z" fill="#e08fa6"/>
-      <path class="wing wl" d="M58 51 C42 64 20 84 13 71 C7 60 32 50 58 51 Z" fill="#f2b7c7" opacity=".95"/>
-      <path class="wing wr" d="M62 50 C76 22 104 10 111 30 C117 48 90 62 62 50 Z" fill="#e08fa6"/>
-      <path class="wing wr" d="M62 51 C78 64 100 84 107 71 C113 60 88 50 62 51 Z" fill="#f2b7c7" opacity=".95"/>
-      <ellipse cx="60" cy="52" rx="2.4" ry="15" fill="#b8566f" opacity=".85"/>
-      <path d="M58 38 C54 30 50 26 46 22" stroke="#b8566f" stroke-width="1.1" fill="none" opacity=".7"/>
-      <path d="M62 38 C66 30 70 26 74 22" stroke="#b8566f" stroke-width="1.1" fill="none" opacity=".7"/>
-    </svg>
-  </div>
-</main>
-
-<footer class="close">
-  <span class="dot" aria-hidden="true"></span>
-  <p class="line">just for you</p>
-</footer>
-
-<script>
-(function(){
-  var photos = [
-    ["photos/1.jpg",800,1422],
-    ["photos/2.jpg",800,1422],
-    ["photos/3.jpg",800,1422],
-    ["photos/4.jpg",800,1422],
-    ["photos/5.jpg",800,1422],
-    ["photos/6.jpg",800,1422],
-    ["photos/7.jpg",800,1422],
-    ["photos/8.jpg",800,1422],
-    ["photos/9.jpg",800,1280],
-    ["photos/10.jpg",800,1223],
-    ["photos/11.jpg",761,1369],
-    ["photos/12.jpg",800,1385],
-    ["photos/13.jpg",800,779],
-    ["photos/14.jpg",800,745]
-  ];
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var gallery = document.getElementById("gallery");
-
-  photos.forEach(function(p, i){
-    var variants = ["v-card","v-mat","v-outline","v-card","v-mat","v-card","v-outline","v-mat","v-arch","v-arch","v-mat","v-arch","v-outline","v-card"];
-    var fig = document.createElement("figure");
-    fig.className = "shot " + variants[i];
-    var frame = document.createElement("div");
-    frame.className = "frame";
-    var img = document.createElement("img");
-    img.src = p[0];
-    img.width = p[1];
-    img.height = p[2];
-    img.alt = "";
-    img.loading = "lazy";
-    img.decoding = "async";
-    frame.appendChild(img);
-    var puff = document.createElement("div");
-    puff.className = "puff";
-    puff.setAttribute("aria-hidden","true");
-    frame.appendChild(puff);
-    var card = document.createElement("div");
-    card.className = "card";
-    card.appendChild(frame);
-    fig.appendChild(card);
-    gallery.appendChild(fig);
-    if (!reduce) makePuff(puff);
-  });
-
-  // hero hearts
-  if (!reduce){
-    var host = document.getElementById("hearts");
-    var n = window.innerWidth < 600 ? 11 : 16;
-    var colors = ["rgba(226,138,156,.55)","rgba(214,116,138,.42)","rgba(240,176,168,.55)","rgba(232,150,170,.35)"];
-    for (var i=0;i<n;i++){
-      var h = document.createElement("i");
-      var s = 8 + Math.random()*16;
-      h.style.setProperty("--s", s.toFixed(1)+"px");
-      h.style.setProperty("--c", colors[i % colors.length]);
-      h.style.setProperty("--d", (11 + Math.random()*13).toFixed(1)+"s");
-      h.style.setProperty("--delay", (-Math.random()*18).toFixed(1)+"s");
-      h.style.setProperty("--o", (0.35 + Math.random()*0.5).toFixed(2));
-      h.style.setProperty("--dx", ((Math.random()*90)-45).toFixed(0)+"px");
-      h.style.setProperty("--r", ((Math.random()*70)-35).toFixed(0)+"deg");
-      h.style.left = (4 + Math.random()*92).toFixed(1)+"%";
-      host.appendChild(h);
-    }
-  }
-
-  function makePuff(puff){
-    var count = 2 + Math.floor(Math.random()*2);
-    for (var i=0;i<count;i++){
-      var k = document.createElement("i");
-      var s = 10 + Math.random()*12;
-      k.style.setProperty("--s", s.toFixed(0)+"px");
-      k.style.setProperty("--c", Math.random()>.5 ? "rgba(226,138,156,.55)" : "rgba(240,170,180,.5)");
-      k.style.setProperty("--d", (2.6 + Math.random()*2).toFixed(1)+"s");
-      k.style.setProperty("--delay", (0.15 + Math.random()*0.8).toFixed(2)+"s");
-      k.style.setProperty("--up", (90 + Math.random()*120).toFixed(0)+"px");
-      k.style.setProperty("--dx2", ((Math.random()*60)-30).toFixed(0)+"px");
-      k.style.top = (20 + Math.random()*60).toFixed(0)+"%";
-      k.style.left = (Math.random()>.5 ? (6+Math.random()*12) : (78+Math.random()*14)).toFixed(0)+"%";
-      puff.appendChild(k);
-    }
-  }
-
-  // reveal
-  var shots = [].slice.call(document.querySelectorAll("figure.shot"));
-  if ("IntersectionObserver" in window && !reduce){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting){
-          e.target.classList.add("in");
-          var puff = e.target.querySelector(".puff");
-          if (puff){ puff.style.animation = "none"; void puff.offsetWidth; puff.style.animation = ""; }
-          io.unobserve(e.target);
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', '"Cormorant Garamond"', 'serif'],
+                        editorial: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        blush: {
+                            50: '#FFF9FA',
+                            100: '#FFF0F3',
+                            200: '#FFE0E7',
+                            300: '#FFC2D1',
+                            400: '#FF8FA3',
+                            500: '#FF5C7C',
+                            600: '#E63961',
+                            700: '#C2254C',
+                        },
+                        rosegold: {
+                            100: '#FDF3EE',
+                            200: '#F7DFD4',
+                            300: '#EBC1AE',
+                            400: '#D99B82',
+                            500: '#B76E54',
+                            600: '#9A543C',
+                        }
+                    },
+                    animation: {
+                        'float-slow': 'floatSlow 6s ease-in-out infinite',
+                        'pulse-soft': 'pulseSoft 3s ease-in-out infinite',
+                        'shimmer': 'shimmer 4s linear infinite',
+                    },
+                    keyframes: {
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.06)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '200% center' },
+                            '100%': { backgroundPosition: '-200% center' },
+                        }
+                    }
+                }
+            }
         }
-      });
-    }, {rootMargin:"0px 0px -12% 0px", threshold:0.08});
-    shots.forEach(function(s){ io.observe(s); });
-  } else {
-    shots.forEach(function(s){ s.classList.add("in"); });
-  }
+    </script>
 
-  // gentle parallax
-  if (!reduce){
-    var ticking = false;
-    var items = shots.map(function(f){ return {f:f, img:f.querySelector("img")}; });
-    function onScroll(){
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function(){
-        var vh = window.innerHeight;
-        items.forEach(function(it){
-          var r = it.f.getBoundingClientRect();
-          if (r.bottom < -200 || r.top > vh + 200) return;
-          var mid = r.top + r.height/2;
-          var off = (mid - vh/2) / vh;        // -1 .. 1
-          var py = Math.max(-16, Math.min(16, -off * 14));
-          it.img.style.setProperty("--py", py.toFixed(1)+"px");
-        });
-        ticking = false;
-      });
-    }
-    window.addEventListener("scroll", onScroll, {passive:true});
-    window.addEventListener("resize", onScroll);
-    onScroll();
-  }
-})();
-</script>
+    <style>
+        /* Custom Atmospheric Background & Glassmorphism */
+        body {
+            background: radial-gradient(circle at 15% 15%, #FFE6EC 0%, transparent 45%),
+                        radial-gradient(circle at 85% 30%, #FCE7DF 0%, transparent 50%),
+                        radial-gradient(circle at 50% 80%, #FFD6E2 0%, transparent 55%),
+                        #FFF9FA;
+            color: #4A2532;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.62);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 20px 45px -15px rgba(217, 118, 144, 0.16),
+                        0 4px 16px -4px rgba(183, 110, 84, 0.08);
+        }
+
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 194, 209, 0.7);
+        }
+
+        .rose-gold-text {
+            background: linear-gradient(120deg, #B76E54 0%, #E63961 35%, #D99B82 65%, #B76E54 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 6s linear infinite;
+        }
+
+        .rose-gold-border {
+            position: relative;
+            background: linear-gradient(135deg, #FFC2D1, #EBC1AE, #FF8FA3, #F7DFD4);
+            padding: 4px;
+        }
+
+        /* Butterfly Wing Flapping Animation */
+        @keyframes flapLeft {
+            0%, 100% { transform: scaleX(1) skewY(0deg); }
+            50% { transform: scaleX(0.28) skewY(8deg); }
+        }
+
+        @keyframes flapRight {
+            0%, 100% { transform: scaleX(1) skewY(0deg); }
+            50% { transform: scaleX(0.28) skewY(-8deg); }
+        }
+
+        .butterfly-wing-left {
+            transform-origin: 50px 50px;
+            animation: flapLeft var(--flap-speed, 0.42s) ease-in-out infinite;
+        }
+
+        .butterfly-wing-right {
+            transform-origin: 50px 50px;
+            animation: flapRight var(--flap-speed, 0.42s) ease-in-out infinite;
+        }
+
+        /* Floating & Click Burst Heart Animations */
+        @keyframes floatUpHeart {
+            0% {
+                transform: translateY(0) translateX(0) scale(0.4) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: var(--max-opacity, 0.85);
+            }
+            50% {
+                transform: translateY(-45vh) translateX(var(--sway, 25px)) scale(1) rotate(12deg);
+            }
+            100% {
+                transform: translateY(-105vh) translateX(calc(var(--sway, 25px) * -0.8)) scale(0.85) rotate(-15deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes sparkleFade {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .ambient-heart {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            z-index: 5;
+            animation: floatUpHeart var(--duration, 10s) ease-in-out forwards;
+        }
+
+        .butterfly-sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 44;
+            border-radius: 9999px;
+            animation: sparkleFade 0.9s ease-out forwards;
+        }
+
+        /* Scroll-Triggered Photo Pop-up & Blooming Flower Effect */
+        .photo-pop-card {
+            opacity: 0;
+            transform: translateY(48px) scale(0.84);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+            will-change: transform, opacity;
+        }
+
+        .photo-pop-card.is-bloomed {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .photo-pop-card.md-offset.is-bloomed {
+            transform: translateY(0) scale(1);
+        }
+
+        @media (min-width: 768px) {
+            .photo-pop-card.md-offset {
+                transform: translateY(72px) scale(0.84);
+            }
+            .photo-pop-card.md-offset.is-bloomed {
+                transform: translateY(24px) scale(1);
+            }
+        }
+
+        .bloom-flower {
+            position: absolute;
+            pointer-events: none;
+            z-index: 25;
+            opacity: 0;
+            transform: scale(0) rotate(-45deg);
+            transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) var(--flower-delay, 0.15s),
+                        opacity 0.55s ease-out var(--flower-delay, 0.15s);
+            filter: drop-shadow(0 6px 12px rgba(230, 57, 97, 0.25));
+        }
+
+        .photo-pop-card.is-bloomed .bloom-flower {
+            opacity: 1;
+            transform: scale(1) rotate(var(--flower-rot, 0deg));
+        }
+
+        @keyframes flowerSway {
+            0%, 100% { transform: scale(1) rotate(var(--flower-rot, 0deg)); }
+            50% { transform: scale(1.08) rotate(calc(var(--flower-rot, 0deg) + 8deg)); }
+        }
+
+        .photo-pop-card.is-bloomed .bloom-flower-idle {
+            animation: flowerSway 4.5s ease-in-out infinite 1s;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .001ms !important;
+            }
+            .photo-pop-card { opacity: 1 !important; transform: none !important; }
+            #butterfly-companion, #ambient-hearts-layer { display: none !important; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF0F3;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #FFC2D1, #D99B82);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blush-200 selection:text-blush-700">
+
+    <!-- Ambient Floating Hearts Container -->
+    <div id="ambient-hearts-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Scroll-Following Butterfly Companion -->
+    <div id="butterfly-companion" class="fixed top-0 left-0 pointer-events-none z-40 transition-transform duration-75 ease-out will-change-transform" style="width: 68px; height: 68px;">
+        <div id="butterfly-tilt" class="w-full h-full transition-transform duration-300 ease-out drop-shadow-[0_10px_18px_rgba(230,57,97,0.32)]">
+            <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible">
+                <defs>
+                    <linearGradient id="wingUpperGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FF5C7C" />
+                        <stop offset="50%" stop-color="#FF9EB5" />
+                        <stop offset="100%" stop-color="#F7C59F" />
+                    </linearGradient>
+                    <linearGradient id="wingLowerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#E63961" />
+                        <stop offset="65%" stop-color="#FF8FA3" />
+                        <stop offset="100%" stop-color="#FFE0E7" />
+                    </linearGradient>
+                    <radialGradient id="wingGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#FFF5F7" stop-opacity="0.85" />
+                        <stop offset="100%" stop-color="#FF8FA3" stop-opacity="0" />
+                    </radialGradient>
+                </defs>
+
+                <!-- Left Wings -->
+                <g class="butterfly-wing-left">
+                    <!-- Upper Left Wing -->
+                    <path d="M 48 46 C 32 16, 4 14, 10 42 C 13 54, 34 55, 48 50 Z" fill="url(#wingUpperGrad)" stroke="#FFF0F3" stroke-width="1.2"/>
+                    <circle cx="24" cy="34" r="6" fill="url(#wingGlow)" />
+                    <circle cx="17" cy="28" r="2.2" fill="#FFF9FA" opacity="0.85" />
+                    <!-- Lower Left Wing -->
+                    <path d="M 48 51 C 32 54, 14 68, 24 83 C 32 93, 46 74, 49 56 Z" fill="url(#wingLowerGrad)" stroke="#FFF0F3" stroke-width="1.2"/>
+                    <circle cx="30" cy="71" r="3" fill="#FFF9FA" opacity="0.7" />
+                </g>
+
+                <!-- Right Wings -->
+                <g class="butterfly-wing-right">
+                    <!-- Upper Right Wing -->
+                    <path d="M 52 46 C 68 16, 96 14, 90 42 C 87 54, 66 55, 52 50 Z" fill="url(#wingUpperGrad)" stroke="#FFF0F3" stroke-width="1.2"/>
+                    <circle cx="76" cy="34" r="6" fill="url(#wingGlow)" />
+                    <circle cx="83" cy="28" r="2.2" fill="#FFF9FA" opacity="0.85" />
+                    <!-- Lower Right Wing -->
+                    <path d="M 52 51 C 68 54, 86 68, 76 83 C 68 93, 54 74, 51 56 Z" fill="url(#wingLowerGrad)" stroke="#FFF0F3" stroke-width="1.2"/>
+                    <circle cx="70" cy="71" r="3" fill="#FFF9FA" opacity="0.7" />
+                </g>
+
+                <!-- Butterfly Body & Antennae -->
+                <path d="M 48 34 Q 42 22 36 20" fill="none" stroke="#8C3B52" stroke-width="1.4" stroke-linecap="round" />
+                <circle cx="36" cy="20" r="1.5" fill="#D99B82" />
+                <path d="M 52 34 Q 58 22 64 20" fill="none" stroke="#8C3B52" stroke-width="1.4" stroke-linecap="round" />
+                <circle cx="64" cy="20" r="1.5" fill="#D99B82" />
+                <rect x="48.2" y="34" width="3.6" height="30" rx="2" fill="#6E2B3E" />
+                <circle cx="50" cy="33" r="2.6" fill="#6E2B3E" />
+            </svg>
+        </div>
+    </div>
+
+    <!-- Floating Glass Navigation Header -->
+    <header class="sticky top-4 z-30 px-4 sm:px-6 max-w-5xl mx-auto">
+        <nav class="glass-pill rounded-full px-5 py-3 flex items-center justify-between shadow-sm">
+            <a href="#top" class="flex items-center gap-2 group">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-tr from-blush-500 to-rosegold-400 text-white shadow-sm group-hover:scale-110 transition-transform">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </span>
+                <span class="font-serif font-semibold text-lg tracking-wide text-[#5B2838]">Anushka</span>
+            </a>
+
+            <div class="flex items-center gap-3">
+                <span class="hidden sm:inline text-sm font-serif italic font-medium tracking-wide text-[#7A4454]">For Anushka</span>
+                <span class="w-8 h-8 rounded-full bg-blush-100 text-blush-500 flex items-center justify-center shadow-inner">♥</span>
+            </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="top" class="relative z-10">
+
+        <!-- HERO SECTION -->
+        <section id="portrait" class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-16 md:pt-16 md:pb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Left Minimal Typography -->
+                <div class="lg:col-span-6 text-center lg:text-left space-y-4 order-2 lg:order-1">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-pill text-xs font-medium tracking-widest uppercase text-rosegold-600">
+                        <span class="w-2 h-2 rounded-full bg-blush-500 animate-ping"></span>
+                        <span>For Anushka</span>
+                    </div>
+
+                    <h1 class="font-serif text-6xl sm:text-7xl md:text-8xl font-bold tracking-tight leading-[1.08]">
+                        <span class="rose-gold-text italic font-semibold">Anushka</span>
+                    </h1>
+                </div>
+
+                <!-- Right Centerpiece Portrait Showcase -->
+                <div class="lg:col-span-6 flex justify-center order-1 lg:order-2">
+                    <div class="relative w-full max-w-sm sm:max-w-md animate-float-slow">
+                        <!-- Decorative Halo Glow -->
+                        <div class="absolute -inset-4 bg-gradient-to-tr from-blush-300/50 via-rosegold-200/50 to-blush-200/50 rounded-[2.75rem] blur-2xl"></div>
+                        
+                        <!-- Floating Decorative Hearts around Frame -->
+                        <div class="absolute -top-5 -left-4 z-20 w-12 h-12 rounded-2xl glass-card flex items-center justify-center text-blush-500 shadow-lg rotate-[-10deg]">
+                            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        </div>
+                        <div class="absolute -bottom-4 -right-3 z-20 px-4 py-2 rounded-full glass-card flex items-center gap-2 shadow-lg">
+                            <span class="text-blush-500">♥</span>
+                            <span class="font-serif italic text-sm font-semibold text-[#5B2838]">Anushka</span>
+                        </div>
+
+                        <!-- Main Arch / Rounded Portrait Frame -->
+                        <div class="relative rose-gold-border rounded-[2.5rem] shadow-2xl overflow-hidden group">
+                            <div class="relative aspect-[4/5] w-full rounded-[2.3rem] overflow-hidden bg-blush-100">
+                                <img id="photo-hero" src="photos/10.jpg" alt="Anushka" fetchpriority="high" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105 cursor-pointer" onclick="openLightbox(this)">
+                                
+                                
+
+                                <!-- Subtle Bottom Gradient Overlay -->
+                                <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-[#3D1622]/70 via-[#3D1622]/20 to-transparent flex items-end justify-between opacity-95 pointer-events-none">
+                                    <p class="font-serif italic text-xl leading-tight text-white">Anushka</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PHOTO SHOWCASE GALLERY -->
+        <section id="gallery" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 md:py-16">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+                <div class="photo-pop-card relative glass-card rounded-[2rem] p-3.5 flex flex-col justify-between group hover:-translate-y-1.5 transition-all duration-300" style="transition-delay: 0.05s;">
+                    <div class="bloom-flower bloom-flower-idle -top-5 -left-4 w-12 h-12" style="--flower-delay: 0.2s; --flower-rot: -12deg;" aria-hidden="true"></div><div class="bloom-flower bloom-flower-idle -bottom-4 -right-3 w-10 h-10" style="--flower-delay: 0.35s; --flower-rot: 18deg;" aria-hidden="true"></div>
+                    <div class="relative rounded-[1.5rem] overflow-hidden bg-blush-100">
+                        <img id="photo-g1" src="photos/6.jpg" alt="Anushka" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-700 group-hover:scale-105 cursor-pointer" onclick="openLightbox(this)">
+                    </div>
+                </div>
+                <div class="photo-pop-card md-offset relative glass-card rounded-[2rem] p-3.5 flex flex-col justify-between group hover:-translate-y-1.5 transition-all duration-300" style="transition-delay: 0.17s;">
+                    <div class="bloom-flower bloom-flower-idle -top-6 -right-4 w-14 h-14" style="--flower-delay: 0.32s; --flower-rot: 14deg;" aria-hidden="true"></div><div class="bloom-flower bloom-flower-idle -bottom-4 -left-3 w-11 h-11" style="--flower-delay: 0.45s; --flower-rot: -16deg;" aria-hidden="true"></div>
+                    <div class="relative rounded-[1.5rem] overflow-hidden bg-blush-100">
+                        <img id="photo-g2" src="photos/14.jpg" alt="Anushka" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-700 group-hover:scale-105 cursor-pointer" onclick="openLightbox(this)">
+                    </div>
+                </div>
+                <div class="photo-pop-card relative glass-card rounded-[2rem] p-3.5 flex flex-col justify-between group hover:-translate-y-1.5 transition-all duration-300" style="transition-delay: 0.29s;">
+                    
+                    <div class="relative rounded-[1.5rem] overflow-hidden bg-blush-100">
+                        <img id="photo-g3" src="photos/7.jpg" alt="Anushka" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-700 group-hover:scale-105 cursor-pointer" onclick="openLightbox(this)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expanded Photo Strip -->
+            <div id="strip" class="mt-16 pt-12 border-t border-blush-200/70">
+                <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5 items-start">
+                    <div class="photo-pop-card glass-card rounded-3xl p-2.5 flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300" style="transition-delay: 0.05s;">
+                        <div class="relative rounded-2xl overflow-hidden bg-blush-100">
+                            <img id="photo-s1" src="photos/3.jpg" alt="Anushka" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-700 group-hover:scale-105 cursor-pointer" onclick="openLightbox(this)">
+                        </div>
+                    </div>
+                    <div class="photo-pop-card glass-card rounded-3xl p-2.5 flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300" style="transition-delay: 0.12s;">
+                        <div class="relative rounded-2xl overflow-hidden bg-blush-100">
+                            <img id="photo-s2" src="photos/8.jpg" alt="Anushka" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-700 group-hover:scale-105 cursor-pointer" onclick="openLightbox(this)">
+                        </div>
+                    </div>
+                    <div class="photo-pop-card glass-card rounded-3xl p-2.5 flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300" style="transition-delay: 0.19s;">
+                        <div class="relative rounded-2xl overflow-hidden bg-blush-100">
+                            <img id="photo-s3" src="photos/5.jpg" alt="Anushka" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-700 group-hover:scale-105 cursor-pointer" onclick="openLightbox(this)">
+                        </div>
+                    </div>
+                    <div class="photo-pop-card glass-card rounded-3xl p-2.5 flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300" style="transition-delay: 0.26s;">
+                        <div class="relative rounded-2xl overflow-hidden bg-blush-100">
+                            <img id="photo-s4" src="photos/4.jpg" alt="Anushka" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-700 group-hover:scale-105 cursor-pointer" onclick="openLightbox(this)">
+                        </div>
+                    </div>
+                    <div class="photo-pop-card glass-card rounded-3xl p-2.5 flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300" style="transition-delay: 0.33s;">
+                        <div class="relative rounded-2xl overflow-hidden bg-blush-100">
+                            <img id="photo-s5" src="photos/2.jpg" alt="Anushka" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-700 group-hover:scale-105 cursor-pointer" onclick="openLightbox(this)">
+                        </div>
+                    </div>
+                    <div class="photo-pop-card glass-card rounded-3xl p-2.5 flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300" style="transition-delay: 0.4s;">
+                        <div class="relative rounded-2xl overflow-hidden bg-blush-100">
+                            <img id="photo-s6" src="photos/1.jpg" alt="Anushka" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-700 group-hover:scale-105 cursor-pointer" onclick="openLightbox(this)">
+                        </div>
+                    </div>
+                    <div class="photo-pop-card glass-card rounded-3xl p-2.5 flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300" style="transition-delay: 0.47s;">
+                        <div class="relative rounded-2xl overflow-hidden bg-blush-100">
+                            <img id="photo-s7" src="photos/9.jpg" alt="Anushka" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-700 group-hover:scale-105 cursor-pointer" onclick="openLightbox(this)">
+                        </div>
+                    </div>
+                    <div class="photo-pop-card glass-card rounded-3xl p-2.5 flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300" style="transition-delay: 0.54s;">
+                        <div class="relative rounded-2xl overflow-hidden bg-blush-100">
+                            <img id="photo-s8" src="photos/11.jpg" alt="Anushka" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-700 group-hover:scale-105 cursor-pointer" onclick="openLightbox(this)">
+                        </div>
+                    </div>
+                    <div class="photo-pop-card glass-card rounded-3xl p-2.5 flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300" style="transition-delay: 0.61s;">
+                        <div class="relative rounded-2xl overflow-hidden bg-blush-100">
+                            <img id="photo-s9" src="photos/12.jpg" alt="Anushka" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-700 group-hover:scale-105 cursor-pointer" onclick="openLightbox(this)">
+                        </div>
+                    </div>
+                    <div class="photo-pop-card glass-card rounded-3xl p-2.5 flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300" style="transition-delay: 0.68s;">
+                        <div class="relative rounded-2xl overflow-hidden bg-blush-100">
+                            <img id="photo-s10" src="photos/13.jpg" alt="Anushka" loading="lazy" decoding="async" class="w-full h-auto block transition-transform duration-700 group-hover:scale-105 cursor-pointer" onclick="openLightbox(this)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- MINIMAL FOOTER ("For Anushka") -->
+        <footer class="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-20">
+            <div class="glass-card rounded-[2.5rem] p-8 sm:p-10 text-center relative overflow-hidden">
+                <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-blush-200/40 blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-rosegold-200/40 blur-3xl pointer-events-none"></div>
+
+                <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blush-100 text-blush-500 mb-3 shadow-inner">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </div>
+
+                <p class="font-serif italic text-3xl sm:text-4xl font-semibold rose-gold-text">
+                    For Anushka
+                </p>
+
+                <p class="mt-2.5 max-w-lg mx-auto font-editorial italic text-lg sm:text-xl tracking-wide text-[#6E3446]">
+                    A small gift from me..!!
+                </p>
+
+                <div class="mt-4 flex items-center justify-center gap-3 text-rosegold-400">
+                    <span class="h-px w-12 bg-rosegold-300/70"></span>
+                    <span class="text-blush-500 text-xs">♥</span>
+                    <span class="h-px w-12 bg-rosegold-300/70"></span>
+                </div>
+            </div>
+        </footer>
+
+        <!-- ENDING GIF SLOT -->
+        <section id="ending" class="max-w-3xl mx-auto px-4 sm:px-6 pb-6 hidden">
+            <div class="glass-card rounded-[2.5rem] p-4 sm:p-6 flex items-center justify-center">
+                <img id="ending-gif" alt="" class="w-full h-auto rounded-[1.6rem]">
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Lightbox Preview Modal (Clean Photo Preview Only) -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#260D16]/80 backdrop-blur-md" onclick="closeLightbox(event)">
+        <div class="relative max-w-lg w-full rounded-[2rem] overflow-hidden glass-card p-3 bg-white/90 shadow-2xl" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute top-5 right-5 z-10 w-9 h-9 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center cursor-pointer">✕</button>
+            <div class="w-full max-h-[78vh] overflow-hidden rounded-[1.5rem] bg-blush-100">
+                <img id="lightbox-img" src="" alt="Anushka" class="w-full max-h-[78vh] object-cover">
+            </div>
+            <div class="pt-3 pb-1 px-2 flex items-center justify-between">
+                <span class="font-serif italic text-lg font-semibold text-[#4A202E]">Anushka</span>
+                <span class="w-8 h-8 rounded-full bg-blush-100 text-blush-500 flex items-center justify-center">♥</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * 1. EMBEDDED PHOTOS CONFIGURATION, LIVE UPLOAD & CLEAN CROPPING
+         * Maps all 9 uploaded photos of Anushka directly into the showcase slots,
+         * automatically cropping out phone screenshot status bars and letterbox edges,
+         * and supporting live FileReader + localStorage replacement.
+         */
+        /**
+         * 2. LIGHTBOX PREVIEW
+         */
+        function openLightbox(el) {
+            const lbImg = document.getElementById('lightbox-img');
+            if (!el || !lbImg) return;
+            lbImg.src = el.src;
+            lbImg.className = 'w-full max-h-[78vh] object-contain bg-blush-100';
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLightbox(event) {
+            if (event && event.target !== event.currentTarget) return;
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /**
+         * 3. AMBIENT FLOATING HEARTS
+         */
+        const HEART_COLORS = ['#FF5C7C', '#FF8FA3', '#E63961', '#D99B82', '#FFB3C1', '#F472B6'];
+
+        function createHeartSVG(color, size) {
+            return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}" style="filter: drop-shadow(0 4px 8px rgba(230,57,97,0.22));">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>`;
+        }
+
+        function spawnAmbientHeart() {
+            const layer = document.getElementById('ambient-hearts-layer');
+            if (!layer || document.hidden) return;
+
+            const heart = document.createElement('div');
+            heart.className = 'ambient-heart';
+
+            const size = Math.floor(Math.random() * 18) + 12; // 12px - 30px
+            const left = Math.random() * 96 + 2; // 2% - 98%
+            const duration = (Math.random() * 6 + 8).toFixed(1); // 8s - 14s
+            const sway = (Math.random() * 70 - 35).toFixed(0) + 'px';
+            const color = HEART_COLORS[Math.floor(Math.random() * HEART_COLORS.length)];
+            const opacity = (Math.random() * 0.35 + 0.35).toFixed(2);
+
+            heart.style.left = left + 'vw';
+            heart.style.setProperty('--duration', duration + 's');
+            heart.style.setProperty('--sway', sway);
+            heart.style.setProperty('--max-opacity', opacity);
+            heart.innerHTML = createHeartSVG(color, size);
+
+            layer.appendChild(heart);
+            setTimeout(() => heart.remove(), parseFloat(duration) * 1000 + 200);
+        }
+
+        /**
+         * 4. SCROLL-FOLLOWING ANIMATED BUTTERFLY WITH GOLDEN SPARKLE TRAIL
+         */
+        const butterflyEl = document.getElementById('butterfly-companion');
+        const butterflyTiltEl = document.getElementById('butterfly-tilt');
+
+        let targetX = window.innerWidth * 0.78;
+        let targetY = 180;
+        let currentX = targetX;
+        let currentY = targetY;
+        let lastScrollY = window.scrollY;
+        let scrollVelocity = 0;
+        let sparkleTimer = 0;
+
+        function updateButterflyTargetFromScroll() {
+            const scrollY = window.scrollY;
+            const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            const scrollProgress = Math.min(1, Math.max(0, scrollY / maxScroll));
+
+            scrollVelocity = scrollY - lastScrollY;
+            lastScrollY = scrollY;
+
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+
+            // Graceful S-curve horizontal sway across the viewport as user scrolls down
+            const margin = vw < 640 ? 44 : 95;
+            const usableWidth = Math.max(120, vw - margin * 2);
+            const wave = Math.sin(scrollProgress * Math.PI * 2.6 + 0.6); // smooth oscillation
+            targetX = margin + ((wave + 1) / 2) * usableWidth;
+
+            // Vertical position glides smoothly in the comfortable viewing zone as page scrolls
+            targetY = 120 + scrollProgress * (vh - 240);
+        }
+
+        function spawnButterflySparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'butterfly-sparkle';
+            const size = Math.random() * 5 + 3;
+            sparkle.style.width = size + 'px';
+            sparkle.style.height = size + 'px';
+            sparkle.style.left = (x + 34 + (Math.random() * 16 - 8)) + 'px';
+            sparkle.style.top = (y + 34 + (Math.random() * 16 - 8)) + 'px';
+            sparkle.style.background = Math.random() > 0.4 ? '#FFD166' : '#FF8FA3';
+            sparkle.style.boxShadow = '0 0 8px rgba(255, 209, 102, 0.8)';
+            sparkle.style.setProperty('--sx', (Math.random() * 24 - 12).toFixed(0) + 'px');
+            sparkle.style.setProperty('--sy', (Math.random() * 24 - 12).toFixed(0) + 'px');
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 900);
+        }
+
+        function animateButterfly(timestamp) {
+            // Subtle idle hover figure-eight motion even when user stops scrolling
+            const idleX = Math.sin(timestamp * 0.0022) * 14;
+            const idleY = Math.cos(timestamp * 0.0031) * 10;
+
+            const destX = targetX + idleX;
+            const destY = targetY + idleY;
+
+            const dx = destX - currentX;
+            const dy = destY - currentY;
+
+            // Smooth spring-like interpolation
+            currentX += dx * 0.065;
+            currentY += dy * 0.065;
+
+            // Tilt butterfly gracefully toward direction of movement
+            const angleDeg = Math.max(-32, Math.min(32, dx * 0.35));
+            butterflyEl.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0)`;
+            butterflyTiltEl.style.transform = `rotate(${angleDeg.toFixed(1)}deg)`;
+
+            // Flutter wings faster while actively moving/scrolling
+            const speed = Math.hypot(dx, dy);
+            const flapSpeed = speed > 2.2 ? '0.18s' : '0.44s';
+            butterflyEl.style.setProperty('--flap-speed', flapSpeed);
+
+            // Emit delicate golden/pink sparkles while gliding
+            if (speed > 1.4 && timestamp - sparkleTimer > 75) {
+                spawnButterflySparkle(currentX, currentY);
+                sparkleTimer = timestamp;
+            }
+
+            requestAnimationFrame(animateButterfly);
+        }
+
+        window.addEventListener('scroll', updateButterflyTargetFromScroll, { passive: true });
+        window.addEventListener('resize', updateButterflyTargetFromScroll, { passive: true });
+
+        /**
+         * 5. SCROLL-TRIGGERED PHOTO POP-UP & BLOOMING FLOWERS
+         */
+        function createBlossomSVG(variant = 0) {
+            const palettes = [
+                { outer: '#FF8FA3', inner: '#FFC2D1', center: '#FFD166', leaf: '#7FB069' },
+                { outer: '#F48FB1', inner: '#FCE4EC', center: '#FFB703', leaf: '#81B29A' },
+                { outer: '#FF758F', inner: '#FFE0E7', center: '#F4A261', leaf: '#6A994E' }
+            ];
+            const p = palettes[variant % palettes.length];
+            return `
+            <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible">
+                <!-- Soft Botanical Leaves -->
+                <path d="M 50 55 C 22 45, 10 68, 32 82 C 44 88, 50 72, 50 55 Z" fill="${p.leaf}" opacity="0.9"/>
+                <path d="M 50 55 C 78 45, 90 68, 68 82 C 56 88, 50 72, 50 55 Z" fill="${p.leaf}" opacity="0.85"/>
+                <!-- Outer Petals -->
+                <g fill="${p.outer}">
+                    <ellipse cx="50" cy="24" rx="14" ry="22" transform="rotate(0 50 50)"/>
+                    <ellipse cx="50" cy="24" rx="14" ry="22" transform="rotate(72 50 50)"/>
+                    <ellipse cx="50" cy="24" rx="14" ry="22" transform="rotate(144 50 50)"/>
+                    <ellipse cx="50" cy="24" rx="14" ry="22" transform="rotate(216 50 50)"/>
+                    <ellipse cx="50" cy="24" rx="14" ry="22" transform="rotate(288 50 50)"/>
+                </g>
+                <!-- Inner Petals -->
+                <g fill="${p.inner}">
+                    <ellipse cx="50" cy="31" rx="9" ry="15" transform="rotate(36 50 50)"/>
+                    <ellipse cx="50" cy="31" rx="9" ry="15" transform="rotate(108 50 50)"/>
+                    <ellipse cx="50" cy="31" rx="9" ry="15" transform="rotate(180 50 50)"/>
+                    <ellipse cx="50" cy="31" rx="9" ry="15" transform="rotate(252 50 50)"/>
+                    <ellipse cx="50" cy="31" rx="9" ry="15" transform="rotate(324 50 50)"/>
+                </g>
+                <!-- Golden Stamen Center -->
+                <circle cx="50" cy="50" r="10" fill="${p.center}"/>
+                <circle cx="47" cy="47" r="3" fill="#FFF9FA" opacity="0.8"/>
+            </svg>`;
+        }
+
+        function initScrollPhotoBloom() {
+            // Populate flower SVGs inside every .bloom-flower badge
+            document.querySelectorAll('.bloom-flower').forEach((el, idx) => {
+                el.innerHTML = createBlossomSVG(idx);
+            });
+
+            const cards = document.querySelectorAll('.photo-pop-card');
+            if (!('IntersectionObserver' in window)) {
+                cards.forEach(c => c.classList.add('is-bloomed'));
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-bloomed');
+                        // Spawn delicate floating petals when card blooms
+                        const rect = entry.target.getBoundingClientRect();
+                        for (let i = 0; i < 4; i++) {
+                            setTimeout(() => {
+                                spawnPetalBurst(
+                                    rect.left + rect.width * (0.2 + Math.random() * 0.6),
+                                    rect.top + rect.height * 0.35
+                                );
+                            }, i * 110);
+                        }
+                    } else if (entry.boundingClientRect.top > window.innerHeight * 0.92) {
+                        // Reset when scrolled back above so scrolling down replays the pop-up bloom
+                        entry.target.classList.remove('is-bloomed');
+                    }
+                });
+            }, {
+                threshold: 0.22
+            });
+
+            cards.forEach(card => observer.observe(card));
+        }
+
+        function spawnPetalBurst(x, y) {
+            const petal = document.createElement('div');
+            petal.className = 'butterfly-sparkle';
+            const size = Math.random() * 8 + 7;
+            petal.style.width = size + 'px';
+            petal.style.height = (size * 0.7) + 'px';
+            petal.style.borderRadius = '60% 40% 60% 40%';
+            petal.style.left = x + 'px';
+            petal.style.top = y + 'px';
+            petal.style.background = Math.random() > 0.5 ? '#FF8FA3' : '#FFC2D1';
+            petal.style.setProperty('--sx', (Math.random() * 90 - 45).toFixed(0) + 'px');
+            petal.style.setProperty('--sy', (Math.random() * -60 - 20).toFixed(0) + 'px');
+            document.body.appendChild(petal);
+            setTimeout(() => petal.remove(), 900);
+        }
+
+        // Initialize on Window Load
+        window.onload = function() {
+            updateButterflyTargetFromScroll();
+            initScrollPhotoBloom();
+
+            // Seed initial ambient hearts
+            for (let i = 0; i < 7; i++) {
+                setTimeout(spawnAmbientHeart, i * 450);
+            }
+            setInterval(spawnAmbientHeart, 1350);
+
+            // Start 60fps butterfly loop
+            requestAnimationFrame(animateButterfly);
+        };
+    </script>
 </body>
 </html>
