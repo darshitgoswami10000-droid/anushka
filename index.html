@@ -116,11 +116,11 @@
     filter:blur(34px);z-index:0;pointer-events:none;
   }
   figure.shot:last-of-type{margin-bottom:10vh}
+  .card{position:relative;z-index:1}
   .frame{
-    position:relative;z-index:1;
-    border-radius:26px;
+    position:relative;
+    border-radius:10px;
     overflow:hidden;
-    box-shadow:0 34px 80px -38px rgba(158,72,96,.55), 0 10px 28px -18px rgba(158,72,96,.35);
     background:linear-gradient(160deg,#f7e3e0,#f2d6d3);
     transform:translateY(28px) scale(.972) rotate(var(--tilt));
     opacity:0;
@@ -134,7 +134,7 @@
     transition:transform .15s linear;
   }
   .frame::after{
-    content:"";position:absolute;inset:0;border-radius:26px;
+    content:"";position:absolute;inset:0;border-radius:inherit;
     box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);
     pointer-events:none;
   }
@@ -154,6 +154,25 @@
     100%{opacity:0;transform:translateY(calc(-1 * var(--up))) translateX(var(--dx2)) scale(1)}
   }
 
+
+  /* ---------- framing ---------- */
+  .card{
+    padding:11px 11px 13px;
+    background:#fffaf7;
+    border-radius:14px;
+    box-shadow:0 30px 66px -34px rgba(158,72,96,.5), 0 8px 22px -16px rgba(158,72,96,.3);
+  }
+  .v-mat .card{padding:16px;background:#fffdfb;border-radius:22px;box-shadow:0 34px 70px -36px rgba(158,72,96,.5)}
+  .v-mat .frame{border-radius:6px}
+  .v-outline .card{padding:0;background:transparent;box-shadow:none}
+  .v-outline .frame{border-radius:18px;box-shadow:0 26px 60px -34px rgba(158,72,96,.45)}
+  .v-outline .frame::before{content:"";position:absolute;inset:0;border-radius:inherit;outline:1.5px solid rgba(199,109,132,.34);outline-offset:9px;z-index:3;pointer-events:none}
+  .v-arch .card{padding:0;background:transparent;box-shadow:none}
+  .v-arch .frame{
+    border-radius:46% 46% 16px 16px / 17% 17% 16px 16px;
+    box-shadow:0 30px 64px -32px rgba(158,72,96,.5), 0 8px 20px -14px rgba(158,72,96,.28);
+  }
+  .v-arch .frame::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 6px rgba(255,252,250,.85);z-index:3;pointer-events:none}
   /* ---------- butterfly ---------- */
   .bfly{position:absolute;pointer-events:none;width:var(--w,56px);filter:drop-shadow(0 8px 14px rgba(199,109,132,.22))}
   .bfly svg{display:block;width:100%;height:auto;overflow:visible}
@@ -294,8 +313,9 @@
   var gallery = document.getElementById("gallery");
 
   photos.forEach(function(p, i){
+    var variants = ["v-card","v-mat","v-outline","v-card","v-mat","v-card","v-outline","v-mat","v-arch","v-arch","v-mat","v-arch","v-outline","v-card"];
     var fig = document.createElement("figure");
-    fig.className = "shot";
+    fig.className = "shot " + variants[i];
     var frame = document.createElement("div");
     frame.className = "frame";
     var img = document.createElement("img");
@@ -310,7 +330,10 @@
     puff.className = "puff";
     puff.setAttribute("aria-hidden","true");
     frame.appendChild(puff);
-    fig.appendChild(frame);
+    var card = document.createElement("div");
+    card.className = "card";
+    card.appendChild(frame);
+    fig.appendChild(card);
     gallery.appendChild(fig);
     if (!reduce) makePuff(puff);
   });
