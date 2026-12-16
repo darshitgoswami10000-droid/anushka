@@ -300,35 +300,6 @@
             50%      { opacity: 0.9;  transform: scale(1.2); }
         }
 
-        .closing-photos {
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            gap: 14px;
-            margin-top: 0.35rem;
-        }
-
-        .closing-photos img {
-            width: 90px;
-            height: auto;
-            border-radius: 0.9rem;
-            border: 3px solid rgba(255, 255, 255, 0.95);
-            background: #fff;
-            box-shadow: 0 14px 26px -16px rgba(122, 68, 84, 0.6);
-            transform: rotate(-4deg);
-            transition: transform 0.4s ease;
-        }
-
-        .closing-photos img:last-child {
-            transform: rotate(4deg);
-            margin-bottom: 6px;
-        }
-
-        @media (min-width: 640px) {
-            .closing-photos img { width: 106px; }
-            .closing-photos { gap: 20px; }
-        }
-
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: .001ms !important;
@@ -776,10 +747,6 @@
                     </svg>
                 </div>
 
-                <div class="closing-photos" aria-hidden="true">
-                    <img src="photos/9.jpg" alt="" loading="lazy" decoding="async">
-                    <img src="photos/11.jpg" alt="" loading="lazy" decoding="async">
-                </div>
             </div>
         </footer>
 
