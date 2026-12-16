@@ -243,6 +243,70 @@
             #butterfly-companion, #ambient-hearts-layer { display: none !important; }
         }
 
+        /* Finale End-of-Page Hand-Drawn Heart Stage */
+        #finale-heart-stage {
+            position: relative;
+            width: 300px;
+            height: 235px;
+            margin: 1.25rem auto 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        #handdrawn-heart-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            filter: drop-shadow(0 10px 22px rgba(217, 118, 144, 0.18));
+        }
+
+        @keyframes watercolorBloom {
+            0% {
+                opacity: 0;
+                transform: scale(0.88);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes doodlePop {
+            0% {
+                opacity: 0;
+                transform: scale(0.4) rotate(-12deg);
+            }
+            70% {
+                opacity: 1;
+                transform: scale(1.12) rotate(4deg);
+            }
+            100% {
+                opacity: 0.92;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        #heart-watercolor-wash {
+            transform-origin: 160px 122px;
+            opacity: 0;
+        }
+
+        #heart-watercolor-wash.is-visible {
+            animation: watercolorBloom 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .handdrawn-doodle {
+            opacity: 0;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        .handdrawn-doodle.is-visible {
+            animation: doodlePop 0.95s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
@@ -466,7 +530,14 @@
             </div>
         </section>
 
-<!-- MINIMAL FOOTER ("For Anushka") -->
+        <!-- ENDING GIF SLOT -->
+        <section id="ending" class="max-w-3xl mx-auto px-4 sm:px-6 pb-6 hidden">
+            <div class="glass-card rounded-[2.5rem] p-4 sm:p-6 flex items-center justify-center">
+                <img id="ending-gif" alt="" class="w-full h-auto rounded-[1.6rem]">
+            </div>
+        </section>
+
+        <!-- MINIMAL FOOTER ("For Anushka") -->
         <footer class="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-20">
             <div class="glass-card rounded-[2.5rem] p-8 sm:p-10 text-center relative overflow-hidden">
                 <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-blush-200/40 blur-3xl pointer-events-none"></div>
@@ -489,15 +560,111 @@
                     <span class="text-blush-500 text-xs">♥</span>
                     <span class="h-px w-12 bg-rosegold-300/70"></span>
                 </div>
+                <!-- End-of-Page Aesthetic Hand-Drawn Calligraphy Heart Stage -->
+                <div id="finale-heart-stage" title="Tap to redraw">
+                    <svg id="handdrawn-heart-svg" viewBox="0 0 320 245" aria-hidden="true">
+                        <defs>
+                            <!-- Organic Hand-Drawn Paper & Ink Grain Filter -->
+                            <filter id="handInkFilter" x="-12%" y="-12%" width="124%" height="124%">
+                                <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="7" result="noise" />
+                                <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.9" xChannelSelector="R" yChannelSelector="G" />
+                            </filter>
+
+                            <!-- Soft Watercolor Bleed Edge Filter -->
+                            <filter id="watercolorSoftFilter" x="-20%" y="-20%" width="140%" height="140%">
+                                <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="4" seed="14" result="wcNoise" />
+                                <feDisplacementMap in="SourceGraphic" in2="wcNoise" scale="7" xChannelSelector="R" yChannelSelector="G" result="wcDisplaced" />
+                                <feGaussianBlur in="wcDisplaced" stdDeviation="2.4" />
+                            </filter>
+
+                            <!-- Rose-Gold & Berry Ink Gradient -->
+                            <linearGradient id="handInkGrad" x1="15%" y1="15%" x2="88%" y2="85%">
+                                <stop offset="0%" stop-color="#B76E54" />
+                                <stop offset="35%" stop-color="#D6456B" />
+                                <stop offset="72%" stop-color="#C93B63" />
+                                <stop offset="100%" stop-color="#A85846" />
+                            </linearGradient>
+
+                            <!-- Delicate Blush Watercolor Gradient -->
+                            <radialGradient id="watercolorBlushGrad" cx="46%" cy="44%" r="54%">
+                                <stop offset="0%" stop-color="#FF8FA3" stop-opacity="0.34" />
+                                <stop offset="55%" stop-color="#FFB3C1" stop-opacity="0.22" />
+                                <stop offset="85%" stop-color="#F7C59F" stop-opacity="0.14" />
+                                <stop offset="100%" stop-color="#FFF0F3" stop-opacity="0" />
+                            </radialGradient>
+
+                            <!-- Calligraphy Nib Metallic Gradient -->
+                            <linearGradient id="nibGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#F7DFD4" />
+                                <stop offset="45%" stop-color="#D99B82" />
+                                <stop offset="100%" stop-color="#8F4934" />
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Soft Organic Blush Watercolor Wash (blooms inside once sketch finishes) -->
+                        <g id="heart-watercolor-wash" filter="url(#watercolorSoftFilter)">
+                            <path d="M 160 88 C 145 56, 94 52, 85 95 C 77 132, 118 164, 159 194 C 199 163, 238 130, 231 92 C 223 52, 174 56, 160 88 Z" fill="url(#watercolorBlushGrad)" />
+                            <ellipse cx="136" cy="108" rx="28" ry="22" fill="#FF758F" opacity="0.12" />
+                            <ellipse cx="182" cy="122" rx="26" ry="20" fill="#EBC1AE" opacity="0.16" />
+                        </g>
+
+                        <!-- Secondary Ultra-Fine Inner Hand-Sketched Hairline -->
+                        <path id="handdrawn-inner-sketch"
+                              d="M 160 91 C 147 62, 101 58, 92 96 C 85 129, 121 159, 159 187 C 196 158, 231 127, 224 93 C 216 58, 172 62, 160 91"
+                              fill="none"
+                              stroke="#D99B82"
+                              stroke-width="1.15"
+                              stroke-linecap="round"
+                              stroke-dasharray="4 3"
+                              opacity="0.72"
+                              filter="url(#handInkFilter)" />
+
+                        <!-- Primary Continuous Single-Line Hand-Drawn Cursive Heart Path -->
+                        <path id="handdrawn-main-path"
+                              d="M 34 128 C 52 126, 70 112, 65 98 C 60 86, 44 92, 48 106 C 53 122, 78 124, 93 108 C 110 89, 138 66, 160 88 C 181 62, 226 56, 233 93 C 240 131, 198 164, 159 196 C 118 163, 76 130, 84 92 C 92 54, 143 56, 160 88 C 174 62, 219 58, 226 94 C 232 127, 197 158, 159 192 C 184 185, 228 168, 256 177 C 272 182, 280 173, 274 164 C 268 156, 257 164, 265 174 C 272 182, 286 180, 294 173"
+                              fill="none"
+                              stroke="url(#handInkGrad)"
+                              stroke-width="2.55"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              filter="url(#handInkFilter)" />
+
+                        <!-- Tiny Hand-Drawn Botanical Sprig & Sparkles (pop in after drawing) -->
+                        <g id="handdrawn-doodles" filter="url(#handInkFilter)">
+                            <!-- Left Tiny Botanical Leaf Sprig -->
+                            <g class="handdrawn-doodle" style="animation-delay: 0.1s;">
+                                <path d="M 67 152 Q 55 142 46 131" fill="none" stroke="#B76E54" stroke-width="1.3" stroke-linecap="round" />
+                                <path d="M 57 143 C 49 144, 46 138, 52 135 C 56 134, 58 139, 57 143 Z" fill="#FFC2D1" stroke="#B76E54" stroke-width="1" />
+                                <path d="M 52 137 C 53 129, 59 127, 61 133 C 61 137, 56 138, 52 137 Z" fill="#EBC1AE" stroke="#B76E54" stroke-width="1" />
+                            </g>
+                            <!-- Right Tiny Hand-Drawn Four-Point Star Sparkles -->
+                            <g class="handdrawn-doodle" style="animation-delay: 0.28s;">
+                                <path d="M 250 74 Q 252 81 259 83 Q 252 85 250 92 Q 248 85 241 83 Q 248 81 250 74 Z" fill="#FF8FA3" stroke="#C93B63" stroke-width="0.9" />
+                                <circle cx="264" cy="68" r="1.8" fill="#D99B82" />
+                                <circle cx="74" cy="66" r="1.7" fill="#FF8FA3" />
+                            </g>
+                        </g>
+
+                        <!-- Live Gliding Rose-Gold Calligraphy Dip-Pen Nib -->
+                        <g id="calligraphy-nib-group" opacity="0">
+                            <!-- Soft Ink-Tip Glow -->
+                            <circle cx="0" cy="0" r="6" fill="#FF8FA3" opacity="0.35" />
+                            <!-- Angled Nib Body pointing down-left so its tip sits right at (0,0) -->
+                            <g transform="rotate(34)">
+                                <!-- Pen Holder Shaft -->
+                                <path d="M -3.2 -28 L 3.2 -28 L 4.2 -16 L -4.2 -16 Z" fill="#6E2B3E" />
+                                <rect x="-4.5" y="-17.5" width="9" height="2.6" rx="1" fill="#EBC1AE" />
+                                <!-- Metallic Nib -->
+                                <path d="M 0 0 L -5.2 -15.5 L 5.2 -15.5 Z" fill="url(#nibGoldGrad)" stroke="#7A3A28" stroke-width="0.85" stroke-linejoin="round" />
+                                <!-- Nib Breather Hole & Slit -->
+                                <line x1="0" y1="0" x2="0" y2="-9.5" stroke="#5B2838" stroke-width="0.8" />
+                                <circle cx="0" cy="-10.2" r="1.25" fill="#5B2838" />
+                            </g>
+                        </g>
+                    </svg>
+                </div>
             </div>
         </footer>
-
-        <!-- ENDING GIF SLOT -->
-        <section id="ending" class="max-w-3xl mx-auto px-4 sm:px-6 pb-6 hidden">
-            <div class="glass-card rounded-[2.5rem] p-4 sm:p-6 flex items-center justify-center">
-                <img id="ending-gif" alt="" class="w-full h-auto rounded-[1.6rem]">
-            </div>
-        </section>
 
     </main>
 
@@ -756,10 +923,159 @@
             setTimeout(() => petal.remove(), 900);
         }
 
+        /**
+         * 6. END-OF-PAGE HAND-DRAWN CALLIGRAPHY HEART ANIMATION
+         * Draws a continuous single-line hand-sketched heart with a gliding rose-gold
+         * calligraphy nib, followed by a fine inner sketch line and soft blush watercolor wash.
+         */
+        function initFinaleHeartAnimation() {
+            const stage = document.getElementById('finale-heart-stage');
+            const svgEl = document.getElementById('handdrawn-heart-svg');
+            const mainPath = document.getElementById('handdrawn-main-path');
+            const innerPath = document.getElementById('handdrawn-inner-sketch');
+            const nibGroup = document.getElementById('calligraphy-nib-group');
+            const watercolorWash = document.getElementById('heart-watercolor-wash');
+            const doodles = document.querySelectorAll('.handdrawn-doodle');
+
+            if (!stage || !svgEl || !mainPath || !innerPath || !nibGroup) return;
+
+            const mainLen = mainPath.getTotalLength();
+            const innerLen = innerPath.getTotalLength();
+
+            mainPath.style.strokeDasharray = mainLen;
+            mainPath.style.strokeDashoffset = mainLen;
+
+            innerPath.style.strokeDasharray = `${innerLen}`;
+            innerPath.style.strokeDashoffset = innerLen;
+
+            let rafId = null;
+            let isAnimating = false;
+            let lastFleckTime = 0;
+
+            function spawnInkFleck(svgPoint) {
+                const rect = svgEl.getBoundingClientRect();
+                if (!rect.width) return;
+                const scaleX = rect.width / 320;
+                const scaleY = rect.height / 245;
+                const screenX = rect.left + svgPoint.x * scaleX;
+                const screenY = rect.top + svgPoint.y * scaleY;
+
+                const fleck = document.createElement('div');
+                fleck.className = 'butterfly-sparkle';
+                const size = Math.random() * 3.5 + 2.2;
+                fleck.style.width = size + 'px';
+                fleck.style.height = size + 'px';
+                fleck.style.left = screenX + 'px';
+                fleck.style.top = screenY + 'px';
+                fleck.style.background = Math.random() > 0.45 ? '#D99B82' : '#FF8FA3';
+                fleck.style.setProperty('--sx', (Math.random() * 26 - 13).toFixed(0) + 'px');
+                fleck.style.setProperty('--sy', (Math.random() * -24 - 6).toFixed(0) + 'px');
+                document.body.appendChild(fleck);
+                setTimeout(() => fleck.remove(), 900);
+            }
+
+            function resetSketch() {
+                if (rafId) cancelAnimationFrame(rafId);
+                isAnimating = false;
+                mainPath.style.strokeDashoffset = mainLen;
+                innerPath.style.strokeDasharray = `${innerLen}`;
+                innerPath.style.strokeDashoffset = innerLen;
+                nibGroup.setAttribute('opacity', '0');
+                if (watercolorWash) watercolorWash.classList.remove('is-visible');
+                doodles.forEach(d => d.classList.remove('is-visible'));
+            }
+
+            function startHandDraw() {
+                resetSketch();
+                isAnimating = true;
+                const MAIN_DURATION = 3100; // 3.1s expressive hand-drawing stroke
+                const INNER_DURATION = 1150; // 1.15s delicate inner hairline accent
+                const startTime = performance.now();
+
+                nibGroup.setAttribute('opacity', '1');
+
+                function step(now) {
+                    if (!isAnimating) return;
+                    const elapsed = now - startTime;
+
+                    if (elapsed <= MAIN_DURATION) {
+                        const rawT = elapsed / MAIN_DURATION;
+                        // Natural hand-writing cadence: gentle ease-in, steady flow, graceful flourish finish
+                        const easedT = rawT < 0.5
+                            ? 2 * rawT * rawT
+                            : 1 - Math.pow(-2 * rawT + 2, 2) / 2;
+
+                        const currentDist = easedT * mainLen;
+                        mainPath.style.strokeDashoffset = Math.max(0, mainLen - currentDist);
+
+                        const pt = mainPath.getPointAtLength(Math.min(mainLen, currentDist));
+                        // Slight natural hand tilt oscillation as nib sweeps around curves
+                        const handWobble = Math.sin(rawT * Math.PI * 6) * 5;
+                        nibGroup.setAttribute('transform', `translate(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)}) rotate(${handWobble.toFixed(1)})`);
+
+                        if (now - lastFleckTime > 95 && rawT > 0.05 && rawT < 0.96) {
+                            spawnInkFleck(pt);
+                            lastFleckTime = now;
+                        }
+
+                        rafId = requestAnimationFrame(step);
+                    } else if (elapsed <= MAIN_DURATION + INNER_DURATION) {
+                        // Main stroke complete: lift nib smoothly & draw delicate dashed inner sketch line
+                        mainPath.style.strokeDashoffset = 0;
+                        const innerElapsed = elapsed - MAIN_DURATION;
+                        const innerT = Math.min(1, innerElapsed / INNER_DURATION);
+                        const easedInner = 1 - Math.pow(1 - innerT, 2);
+
+                        const innerDist = easedInner * innerLen;
+                        innerPath.style.strokeDashoffset = Math.max(0, innerLen - innerDist);
+
+                        const ipt = innerPath.getPointAtLength(Math.min(innerLen, innerDist));
+                        nibGroup.setAttribute('opacity', (1 - innerT * 0.65).toFixed(2));
+                        nibGroup.setAttribute('transform', `translate(${ipt.x.toFixed(2)}, ${ipt.y.toFixed(2)})`);
+
+                        rafId = requestAnimationFrame(step);
+                    } else {
+                        // Drawing finished: lift pen, switch inner line to fine dashed sketch & bloom watercolor wash
+                        mainPath.style.strokeDashoffset = 0;
+                        innerPath.style.strokeDasharray = '4 3';
+                        innerPath.style.strokeDashoffset = 0;
+                        nibGroup.setAttribute('opacity', '0');
+
+                        if (watercolorWash) watercolorWash.classList.add('is-visible');
+                        doodles.forEach(d => d.classList.add('is-visible'));
+                        isAnimating = false;
+                    }
+                }
+
+                rafId = requestAnimationFrame(step);
+            }
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            startHandDraw();
+                        } else {
+                            resetSketch();
+                        }
+                    });
+                }, { threshold: 0.35 });
+                observer.observe(stage);
+            } else {
+                startHandDraw();
+            }
+
+            // Tap directly on the heart anytime to watch it draw again
+            stage.addEventListener('click', () => {
+                startHandDraw();
+            });
+        }
+
         // Initialize on Window Load
         window.onload = function() {
             updateButterflyTargetFromScroll();
             initScrollPhotoBloom();
+            initFinaleHeartAnimation();
 
             // Seed initial ambient hearts
             for (let i = 0; i < 7; i++) {
